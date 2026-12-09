@@ -1,4 +1,4 @@
-# Task 4: Network Intrusion Detection System (NIDS)
+: Network Intrusion Detection System (NIDS)
 
 This directory implements a complete **Network Intrusion Detection System (NIDS)** combining industry-standard **Snort & Suricata configurations and custom rules** with a native Windows-ready **Python/Scapy NIDS Engine**, **Automated Response Engine**, **Synthetic Attack Traffic Generator**, and an interactive **Streamlit SOC Dashboard**.
 
