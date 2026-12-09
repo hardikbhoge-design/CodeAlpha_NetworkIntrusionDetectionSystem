@@ -1,0 +1,15 @@
+services:
+  suricata:
+    image: jasonish/suricata:latest
+    container_name: task4_suricata_nids
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    volumes:
+      - ./suricata.yaml:/etc/suricata/suricata.yaml:ro
+      - ./rules:/etc/suricata/rules:ro
+      - ../logs:/var/log/suricata
+      - ../data:/data:ro
+    command: ["-c", "/etc/suricata/suricata.yaml", "-r", "/data/sample_traffic.pcap", "-l", "/var/log/suricata"]

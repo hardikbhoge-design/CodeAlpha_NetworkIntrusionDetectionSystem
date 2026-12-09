@@ -1,0 +1,8 @@
+{
+  "source": "pcap:sample_traffic.pcap",
+  "rules_loaded": 12,
+  "total_packets": 35,
+  "total_alerts": 13,
+  "blocked_ips_count": 4,
+  "updated_at": "2026-12-09T09:39:20.537465+00:00"
+}

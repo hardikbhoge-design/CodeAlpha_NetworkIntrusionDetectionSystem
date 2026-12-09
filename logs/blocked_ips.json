@@ -1,0 +1,42 @@
+{
+  "198.51.100.45": {
+    "ip": "198.51.100.45",
+    "reason": "NIDS Potential SSH Brute Force Attack",
+    "sid": 1000003,
+    "severity": "HIGH",
+    "mode": "SIMULATED_FIREWALL_BLOCK",
+    "blocked_at": "2026-12-09T09:39:20.508156+00:00",
+    "last_seen": "2026-12-09T09:39:20.508156+00:00",
+    "hits": 1
+  },
+  "198.51.100.77": {
+    "ip": "198.51.100.77",
+    "reason": "NIDS HTTP SQL Injection Attempt (UNION SELECT)",
+    "sid": 1000004,
+    "severity": "CRITICAL",
+    "mode": "SIMULATED_FIREWALL_BLOCK",
+    "blocked_at": "2026-12-09T09:39:20.512173+00:00",
+    "last_seen": "2026-12-09T09:39:20.515562+00:00",
+    "hits": 2
+  },
+  "198.51.100.88": {
+    "ip": "198.51.100.88",
+    "reason": "NIDS HTTP XSS Attack Probe (<script>)",
+    "sid": 1000006,
+    "severity": "HIGH",
+    "mode": "SIMULATED_FIREWALL_BLOCK",
+    "blocked_at": "2026-12-09T09:39:20.519335+00:00",
+    "last_seen": "2026-12-09T09:39:20.526388+00:00",
+    "hits": 3
+  },
+  "192.168.1.95": {
+    "ip": "192.168.1.95",
+    "reason": "NIDS Suspicious C2 Domain DNS Query",
+    "sid": 1000011,
+    "severity": "CRITICAL",
+    "mode": "SIMULATED_FIREWALL_BLOCK",
+    "blocked_at": "2026-12-09T09:39:20.533817+00:00",
+    "last_seen": "2026-12-09T09:39:20.533817+00:00",
+    "hits": 1
+  }
+}

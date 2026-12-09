@@ -1,0 +1,58 @@
+%YAML 1.1
+---
+# Suricata Configuration File (suricata.yaml) for Task 4: NIDS
+# Usage on Linux/WSL2 or Docker:
+#   sudo suricata -c snort_suricata/suricata.yaml -i eth0
+#   suricata -c snort_suricata/suricata.yaml -r data/sample_traffic.pcap -l logs/
+
+vars:
+  address-groups:
+    HOME_NET: "[192.168.1.0/24,10.0.0.0/8]"
+    EXTERNAL_NET: "!$HOME_NET"
+  port-groups:
+    HTTP_PORTS: "[80,8080,5000]"
+    SSH_PORTS: "22"
+
+default-log-dir: ../logs
+
+outputs:
+  - fast:
+      enabled: yes
+      filename: fast.log
+      append: yes
+  - eve-log:
+      enabled: yes
+      filetype: regular
+      filename: eve.json
+      types:
+        - alert:
+            payload: yes
+            payload-printable: yes
+            packet: yes
+        - http:
+            extended: yes
+        - dns:
+            query: yes
+            answer: yes
+
+af-packet:
+  - interface: eth0
+    cluster-id: 99
+    cluster-type: cluster_flow
+    defrag: yes
+
+default-rule-path: ./rules
+rule-files:
+  - local.rules
+
+app-layer:
+  protocols:
+    http:
+      enabled: yes
+    ssh:
+      enabled: yes
+    dns:
+      tcp:
+        enabled: yes
+      udp:
+        enabled: yes
